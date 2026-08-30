@@ -7,7 +7,7 @@ if not expences_str:
     print("Некорректный формат суммы")
     exit()
 
-if expences_str.find(SPLIT_WHOLE_SEQ) == -1:
+if expences_str.count(SPLIT_WHOLE_SEQ) !=1:
     print("Некорректный формат суммы")
     exit()
 
@@ -23,7 +23,7 @@ else:
 amount_decimal = amount_decimal.strip()
 if amount_decimal:
 
-    if expences_str.find(SPLIT_DECIMAL_SEQ) == -1:
+    if expences_str.count(SPLIT_DECIMAL_SEQ)!=1:
         print("Некорректный формат суммы")
         exit()
 
@@ -46,7 +46,5 @@ if amount_decimal:
 
 else:
     amount_decimal = 0
-
-
 
 print(f"{amount_whole}.{amount_decimal:02d} ₽")
